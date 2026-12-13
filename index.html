@@ -136,7 +136,7 @@
     <p style="margin:0 0 12px;color:var(--muted)">Tap a pin for the day, time and directions. Filter by day below.</p>
     <div id="mapChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
     <div id="placesMap" style="height:440px;border-radius:16px;border:1px solid var(--line);isolation:isolate"></div>
-    <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Green pin = hotel. Letná rink and the funicular pin are approximate. Map © OpenStreetMap contributors.</p>
+    <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Green pin = hotel. Letná rink, the funicular and Výtopna pins are approximate. Map © OpenStreetMap contributors.</p>
   </section>
   <section id="reservations" style="padding:36px 0 8px;scroll-margin-top:64px">
     <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Reservations &amp; tickets</h2>
@@ -230,6 +230,7 @@ const days = [
     {t:'14:00', n:'Petřín Lookout Tower', note:'Open 10:00–19:00', a:'Petřínská rozhledna, Praha 1'},
     {t:'16:00', n:'Kampa Island & Malá Strana walk', a:'Kampa, Praha 1'},
     {t:'17:30', n:'Rest & pack'},
+    {t:'18:15', n:'Alternative dinner: Výtopna', tag:'Alternative', alt:1, res:1, note:'Backup to Sova · the restaurant with the model trains · open 11:00–24:00', a:'Výtopna, Václavské náměstí 56, Praha 1', w:'https://www.vytopna.cz/en/branch/prague-wenceslas-square', wl:'Website', party:'Table for 4 · 1h 30m', phone:'+420 775 444 554', img:'images/vytopna.webp'},
     {t:'19:00', n:'Dinner at Sova', star:1, tag:'Booked', conf:'6330', party:'Table for 4', phone:'+420 728 134 380', img:'images/sova.webp', a:'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia', w:'https://www.opentable.com/r/sova-2-vinohrady'},
     {t:'21:00', n:'Last walk & treats in Old Town', a:'Staroměstské náměstí, Praha 1'},
   ]},
@@ -251,7 +252,7 @@ const HOTEL = 'Grand Majestic Hotel Prague, Truhlářská 16, 110 00 Praha 1';
 days.forEach(day => { let prev = null; day.stops.forEach(s => {
   if (!s.a && /hotel/i.test(s.n) && !/shuttle/i.test(s.n)) s.a = HOTEL;
   if (!s.a) return;
-  s.from = prev; if (/Airport/.test(s.a)) { s.drive = 1; s.from = null; } prev = s.a;
+  s.from = prev; if (/Airport/.test(s.a)) { s.drive = 1; s.from = null; } if (!s.alt) prev = s.a;
 }); });
 document.getElementById('days').innerHTML = days.map(day => `
   <section class="day" id="${day.id}">
@@ -278,12 +279,12 @@ document.getElementById('days').innerHTML = days.map(day => `
   </section>`).join('');
 
 // Restaurant reservations, built from the booked dinners above
-document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.filter(s => s.tag && (s.conf || /dinner/i.test(s.n))).map(s => ({day, s}))).map(({day, s}) => { const k = day.id + '-' + s.t.replace(':',''); return `
+document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.filter(s => s.tag && (s.conf || s.res || /dinner/i.test(s.n))).map(s => ({day, s}))).map(({day, s}) => { const k = day.id + '-' + s.t.replace(':',''); return `
   <div class="res">
     <div class="when">${day.dow} ${day.d} Dec · ${s.t}</div>
     <h3>${esc(s.n)}</h3>
     ${s.a ? `<p class="note" style="margin:0;color:var(--muted);font-size:14px">${esc(s.a)}</p>` : `<p class="note" style="margin:0;color:var(--muted);font-size:14px">Pier: see your booking</p>`}
-    ${s.conf ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b> · Ref # <b>${esc(s.conf)}</b>${s.phone ? `<br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a>` : ''}</p>` : ''}
+    ${s.party ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b>${s.conf ? ` · Ref # <b>${esc(s.conf)}</b>` : ''}${s.phone ? `<br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a>` : ''}</p>` : ''}
     <div class="btns">
       ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
       ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Booking page</a>` : ''}
@@ -306,6 +307,7 @@ document.querySelectorAll('#resGrid input').forEach(inp => {
     'Palladium, náměstí Republiky 1, Praha 1':[50.08943,14.42964],
     'Na Příkopě, Praha 1':[50.08623,14.42677],
     'Václavské náměstí, Praha 1':[50.08159,14.42717],
+    'Výtopna, Václavské náměstí 56, Praha 1':[50.0833,14.4268],
     'GamberoRosso, Jakubská 744/4, Praha 1':[50.08809,14.42507],
     'Staroměstské náměstí, Praha 1':[50.08745,14.42097],
     'Divadlo Broadway, Na Příkopě 988/31, Praha 1':[50.08669,14.42701],
