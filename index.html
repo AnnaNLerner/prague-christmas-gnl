@@ -224,7 +224,7 @@ const days = [
   ]},
   {id:'d26', dow:'Sat', d:'26', title:'St. Stephen’s Day', sub:'Illusions, a funicular and a lookout tower', stops:[
     {t:'08:45', n:'Breakfast'},
-    {t:'09:30', n:'Astronomical Clock & Old Town Hall tower', a:'Staroměstské náměstí 1, Praha 1'},
+    {t:'09:30', n:'Astronomical Clock & Old Town Hall tower', photo:'images/old-town-hall-tower.jpg', contain:1, credit:'Photo: GothEric, CC BY-SA 2.0, via Wikimedia Commons', a:'Staroměstské náměstí 1, Praha 1'},
     {t:'11:00', n:'Museum of Fantastic Illusions', note:'Open 9:00–21:00 · not booked yet, buy tickets online', a:'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1', w:'https://www.tiqets.com/en/museum-of-fantastic-illusions-tickets-l226194/', wl:'Buy tickets'},
     {t:'13:30', n:'Lunch, then the Petřín funicular', photo:'images/funicular.jpg', credit:'Photo: Mattsjc, CC BY-SA 4.0, via Wikimedia Commons', a:'Lanová dráha Újezd, Praha 1', w:'https://prague.eu/en/objevujte/lanova-draha-na-petrin/'},
     {t:'14:00', n:'Petřín Lookout Tower', photo:'images/petrin-tower.jpg', credit:'Photo: Suisant7, CC BY-SA 4.0, via Wikimedia Commons', note:'Open 10:00–19:00', a:'Petřínská rozhledna, Praha 1'},
@@ -267,7 +267,7 @@ document.getElementById('days').innerHTML = days.map(day => `
           <h3>${esc(s.n)}${s.tag ? `<span class="tag">${s.tag}</span>` : ''}</h3>
           ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
           ${s.a ? `<p class="note">${esc(s.a)}</p>` : ''}
-          ${s.photo ? `<img src="${s.photo}" alt="${esc(s.n)}" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-top:8px">${s.credit ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(s.credit)}</div>` : ''}` : ''}
+          ${s.photo ? `<img src="${s.photo}" alt="${esc(s.n)}" loading="lazy" style="width:100%;max-height:${s.contain ? 420 : 260}px;object-fit:${s.contain ? 'contain' : 'cover'};${s.contain ? 'background:#000;' : ''}border-radius:10px;margin-top:8px">${s.credit ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(s.credit)}</div>` : ''}` : ''}
           ${(s.a || s.w) ? `<div class="btns">
             ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
             ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive)}">${s.drive ? CAR : WALK}${s.drive ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
