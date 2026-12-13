@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prague at Christmas · 23–27 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1b26; --muted:#6b6577; --paper:#fbf8f3; --card:#ffffff;
+    --line:#e9e2d6; --red:#b3262e; --green:#1f5c4a; --gold:#c8963e;
+    --gold-soft:#f6ecd8; --red-soft:#f8e4e3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+  a{color:inherit}
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:radial-gradient(120% 90% at 80% 0%,#2f6f5b 0%,#173f34 45%,#0f2a23 100%);
+    padding:56px 20px 88px;text-align:center}
+  .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hero .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:#f3d9a4;font-weight:600}
+  .hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(40px,8vw,76px);line-height:1.02;margin:14px 0 10px}
+  .hero p{margin:0 auto;max-width:560px;color:#d8e6df;font-size:17px}
+  .skyline{position:absolute;left:0;right:0;bottom:-1px;height:70px;width:100%}
+  /* Countdown + facts */
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:-46px auto 0;position:relative;z-index:2}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 6px 24px rgba(30,20,10,.06)}
+  .fact b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .fact span{font-family:Fraunces,Georgia,serif;font-size:22px}
+  #countdown span{color:var(--red)}
+  /* Day nav */
+  nav.days{position:sticky;top:0;z-index:5;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:28px}
+  nav.days .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;scrollbar-width:none}
+  nav.days a{flex:0 0 auto;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+  nav.days a:hover{border-color:var(--green);color:var(--green)}
+  /* Day sections */
+  section.day{padding:36px 0 8px;scroll-margin-top:64px}
+  .dayhead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .datebadge{flex:0 0 auto;width:66px;height:72px;border-radius:14px;background:var(--red);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 16px rgba(179,38,46,.25)}
+  .datebadge small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .datebadge strong{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1}
+  .day:nth-of-type(even) .datebadge{background:var(--green);box-shadow:0 6px 16px rgba(31,92,74,.25)}
+  .dayhead h2{font-family:Fraunces,Georgia,serif;font-size:30px;margin:0;line-height:1.1}
+  .dayhead p{margin:2px 0 0;color:var(--muted)}
+  ol.timeline{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+  ol.timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  ol.timeline li{position:relative;margin:0 0 12px}
+  ol.timeline li:before{content:"";position:absolute;left:-22px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--muted)}
+  ol.timeline li.star:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+  .stop{display:grid;grid-template-columns:72px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  li.star .stop{background:linear-gradient(0deg,#fff 0%,var(--gold-soft) 140%);border-color:#ead6ad}
+  .time{font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;padding-top:1px}
+  .stop h3{margin:0;font-size:16px}
+  .stop .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red);background:var(--red-soft);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+  .stop .note{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .stop .addr{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px dashed #c9bfae}
+  .stop .addr:hover{color:var(--red);border-color:var(--red)}
+  .stop .addr svg{width:13px;height:13px;flex:0 0 auto}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;transition:transform .12s, box-shadow .12s, border-color .12s}
+  .btn svg{width:14px;height:14px}
+  .btn.map{color:var(--green)} .btn.web{color:var(--red)} .btn.walk{color:#2b5ea7}
+  .btn small{font-weight:400;color:var(--muted);margin-left:2px}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(30,20,10,.08);border-color:currentColor}
+  .stop.link{cursor:pointer;transition:box-shadow .15s, transform .15s}
+  .stop.link:hover{box-shadow:0 8px 24px rgba(30,20,10,.08);transform:translateY(-1px)}
+  /* Tips */
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:40px 0}
+  .tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .tip h3{font-family:Fraunces,Georgia,serif;margin:0 0 8px;font-size:20px}
+  .tip ul{margin:0;padding-left:18px}
+  .tip li{margin:4px 0;font-size:15px}
+  .todo li{list-style:none;margin-left:-18px}
+  .todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .todo input{margin-top:4px;accent-color:var(--green)}
+  .todo input:checked + span{text-decoration:line-through;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 48px}
+  @media (max-width:560px){
+    .stop{grid-template-columns:1fr;gap:2px}
+    .dayhead h2{font-size:24px}
+  }
+  @media print{
+    nav.days,.hero canvas{display:none}
+    .hero{padding:24px;color:#000;background:none}
+    .hero p,.hero .eyebrow{color:#333}
+    .facts{margin-top:0}
+    section.day{break-inside:avoid;padding-top:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="eyebrow">A mother–daughter Christmas</div>
+  <h1>Prague at Christmas</h1>
+  <p>Five days of markets, ballet, skating and candlelit dinners · 23–27 December 2026</p>
+  <p style="margin-top:10px;font-size:14px;color:#f3d9a4">Tap any place to open it in Google Maps</p>
+  <svg class="skyline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#fbf8f3" d="M0 70V52h40v-8h14v8h30V34l10-16 10 16v18h26V40h20v12h18V22l6-12 6 12v8h10V10l8-10 8 10v20h10v22h40V38h12l6-14 6 14h12v14h34V30h18v22h26V44h40v-6l12-18 12 18v6h22v8h30V28l14-20 14 20v24h28V36h16v16h40V46h30V18l9-14 9 14v12l9-12 9 12v-12l9-14 9 14v34h40V40h24v12h36V30l12-16 12 16v22h30V44h22v8h40V36h18l8-16 8 16h18v16h44V48h50v-8h16v12h40V26l10-14 10 14v26h34V42h24v10h50V38h14v14h60V70z"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <div class="facts">
+    <div class="fact" id="countdown"><b>Countdown</b><span>…</span></div>
+    <div class="fact"><b>Fly out</b><span>Wed 23 · 07:05</span></div>
+    <div class="fact"><b>Fly home</b><span>Sun 27 · 11:40</span></div>
+    <div class="fact"><b>Sunset</b><span>about 16:00</span></div>
+  </div>
+</div>
+
+<nav class="days" aria-label="Days">
+  <div class="wrap">
+    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#tips">Tips</a>
+  </div>
+</nav>
+
+<main class="wrap" id="days"></main>
+
+<div class="wrap">
+  <div class="tips" id="tips">
+    <div class="tip">
+      <h3>Holiday rhythm</h3>
+      <ul>
+        <li>Big shops close at <b>12:00 on 24 Dec</b> and stay shut on 25–26 Dec. Small shops, pharmacies and the airport stay open.</li>
+        <li>On Christmas Eve, daytime trams and buses stop around 18:00, but the whole evening is walkable.</li>
+        <li>On 25–26 Dec, transport runs on a Sunday timetable, so leave a little extra time.</li>
+        <li>It's dark by about 16:30, which is perfect for the lights.</li>
+      </ul>
+    </div>
+    <div class="tip todo">
+      <h3>Before we fly</h3>
+      <ul id="todo">
+        <li><label><input type="checkbox"><span>Book the airport shuttle (23 Dec arrival, 27 Dec 08:45)</span></label></li>
+        <li><label><input type="checkbox"><span>Ask the hotel for early bag drop on 23 Dec</span></label></li>
+        <li><label><input type="checkbox"><span>Confirm the boat dinner pier and time</span></label></li>
+        <li><label><input type="checkbox"><span>Check the Nutcracker venue and Sova address on the bookings</span></label></li>
+        <li><label><input type="checkbox"><span>Check Oliva Nera table size</span></label></li>
+        <li><label><input type="checkbox"><span>Check Petřín funicular notices the day before</span></label></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>Made with love for a Christmas in Prague · Map opens Google Maps · Website opens the place’s page</footer>
+
+<script>
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const days = [
+  {id:'d23', dow:'Wed', d:'23', title:'Arrival & shopping', sub:'Land, settle in, and catch the markets after dark', stops:[
+    {t:'~10:30', n:'Land in Prague', note:'Hotel shuttle or taxi, about 20 minutes', a:'Václav Havel Airport Prague'},
+    {t:'12:00', n:'Bag drop at the hotel', note:'Freshen up after the early start'},
+    {t:'13:00', n:'Shopping at Palladium', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
+    {t:'15:00', n:'Na Příkopě shopping street', a:'Na Příkopě, Praha 1'},
+    {t:'16:30', n:'Wenceslas Square Christmas market', note:'Lights on, mulled cider and trdelník', a:'Václavské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
+    {t:'18:30', n:'Rest at the hotel'},
+    {t:'20:30', n:'Dinner at Gambero Rosso', star:1, tag:'Booked', a:'GamberoRosso, Jakubská 744/4, Praha 1', w:'https://www.opentable.com/r/gamberorosso-prague-2'},
+  ]},
+  {id:'d24', dow:'Thu', d:'24', title:'Christmas Eve', sub:'Morning shopping, the ballet, and a festive dinner', stops:[
+    {t:'08:00', n:'Early breakfast'},
+    {t:'09:00', n:'Shopping at Palladium & Na Příkopě', note:'Big shops close at 12:00 sharp', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
+    {t:'12:00', n:'Drop the bags at the hotel'},
+    {t:'12:15', n:'Lunch at the Old Town Square market', note:'Stalls are fully open until 14:00', a:'Staroměstské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
+    {t:'14:00', n:'The Nutcracker', star:1, tag:'Booked', note:'Ballet, ends around 15:45', a:'Divadlo Broadway, Na Příkopě 988/31, Praha 1'},
+    {t:'15:45', n:'Stroll through Old Town', note:'About 15 minutes on foot'},
+    {t:'17:00', n:'Christmas Eve dinner at Oliva Nera', star:1, tag:'Booked', a:'Oliva Nera, Betlémské náměstí 10, Praha 1'},
+    {t:'19:15', n:'Back to the hotel to warm up'},
+    {t:'21:00', n:'Ryba’s Czech Christmas Mass', note:'Free outdoor concert, 21:00–22:00', a:'Staroměstské náměstí, Praha 1', w:'https://loudavymkrokem.cz/en/prague-christmas-guide/'},
+  ]},
+  {id:'d25', dow:'Fri', d:'25', title:'Christmas Day', sub:'Skating with a castle view and a dinner cruise', stops:[
+    {t:'09:30', n:'Breakfast'},
+    {t:'11:00', n:'Ice skating at Letná', note:'Open 9:00–21:00 · ice break 12:00–12:30', a:'Kluziště Letná, Letenská pláň, Praha 7', w:'https://prague.eu/en/akce/ice-rink-in-letna'},
+    {t:'13:00', n:'Lunch, then Prague Castle grounds', note:'Courtyards and the Christmas tree', a:'Pražský hrad, Hradčany, Praha 1', w:'https://www.hrad.cz/en'},
+    {t:'15:30', n:'Charles Bridge at dusk', a:'Karlův most, Praha 1'},
+    {t:'17:00', n:'Rest at the hotel'},
+    {t:'19:00', n:'Boat dinner cruise', star:1, tag:'Booked', note:'Arrive 20 minutes early · pier on the booking'},
+  ]},
+  {id:'d26', dow:'Sat', d:'26', title:'St. Stephen’s Day', sub:'Illusions, a funicular and a lookout tower', stops:[
+    {t:'08:45', n:'Breakfast'},
+    {t:'09:30', n:'Astronomical Clock & Old Town Hall tower', a:'Staroměstské náměstí 1, Praha 1'},
+    {t:'11:00', n:'Museum of Fantastic Illusions', star:1, tag:'Booked', note:'Open 9:00–21:00', a:'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1', w:'https://prague.eu/en/objevujte/museum-of-fantastic-illusions-muzeum-fantastickych-iluzi'},
+    {t:'13:30', n:'Lunch, then the Petřín funicular', a:'Lanová dráha Újezd, Praha 1', w:'https://prague.eu/en/objevujte/lanova-draha-na-petrin/'},
+    {t:'14:00', n:'Petřín Lookout Tower', note:'Open 10:00–19:00', a:'Petřínská rozhledna, Praha 1'},
+    {t:'16:00', n:'Kampa Island & Malá Strana walk', a:'Kampa, Praha 1'},
+    {t:'17:30', n:'Rest & pack'},
+    {t:'19:00', n:'Dinner at Sova', star:1, tag:'Booked', a:'SOVA restaurant, Veleslavínova 10, Praha 1', w:'https://www.opentable.com/r/sova-2-vinohrady'},
+    {t:'21:00', n:'Last walk & treats in Old Town', a:'Staroměstské náměstí, Praha 1'},
+  ]},
+  {id:'d27', dow:'Sun', d:'27', title:'Home', sub:'An easy morning and the flight back', stops:[
+    {t:'07:30', n:'Breakfast & check-out'},
+    {t:'08:45', n:'Hotel shuttle to the airport', note:'About 20 minutes'},
+    {t:'11:40', n:'Flight home', star:1, a:'Václav Havel Airport Prague'},
+  ]},
+];
+const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>';
+const mapUrl = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
+const WALK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v4M8 12l2-4 4 1 2 4 3 1M10 8l-2 5"/></svg>';
+const CAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>';
+const dirUrl = (from, to, drive) => 'https://www.google.com/maps/dir/?api=1' + (from ? '&origin=' + encodeURIComponent(from) : '') + '&destination=' + encodeURIComponent(to) + '&travelmode=' + (drive ? 'driving' : 'walking');
+const short = a => a.split(',')[0];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Each place's directions start from the previous place that day (or from your current location)
+days.forEach(day => { let prev = null; day.stops.forEach(s => {
+  if (!s.a) { if (/hotel/i.test(s.n)) prev = null; return; }
+  s.from = prev; if (/Airport/.test(s.a)) { s.drive = 1; s.from = null; } prev = s.a;
+}); });
+document.getElementById('days').innerHTML = days.map(day => `
+  <section class="day" id="${day.id}">
+    <div class="dayhead">
+      <div class="datebadge"><small>${day.dow}</small><strong>${day.d}</strong><small>Dec</small></div>
+      <div><h2>${esc(day.title)}</h2><p>${esc(day.sub)}</p></div>
+    </div>
+    <ol class="timeline">${day.stops.map(s => `
+      <li class="${s.star ? 'star' : ''}"><div class="stop${s.a ? ' link' : ''}"${s.a ? ` data-href="${mapUrl(s.a)}" title="Open in Google Maps"` : ''}>
+        <div class="time">${s.t}</div>
+        <div>
+          <h3>${esc(s.n)}${s.tag ? `<span class="tag">${s.tag}</span>` : ''}</h3>
+          ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+          ${s.a ? `<p class="note">${esc(s.a)}</p>` : ''}
+          ${(s.a || s.w) ? `<div class="btns">
+            ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
+            ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive)}">${s.drive ? CAR : WALK}${s.drive ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
+            ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Website</a>` : ''}
+          </div>` : ''}
+        </div>
+      </div></li>`).join('')}
+    </ol>
+  </section>`).join('');
+
+// Tap anywhere on a place card to open it in Google Maps
+document.querySelectorAll('.stop.link').forEach(card => card.addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  window.open(card.dataset.href, '_blank', 'noopener');
+}));
+
+// Countdown
+(function(){
+  const el = document.querySelector('#countdown span');
+  const start = new Date('2026-12-23T07:05:00+02:00'), end = new Date('2026-12-27T23:59:00+01:00'), now = new Date();
+  if (now < start) { const d = Math.ceil((start - now) / 864e5); el.textContent = d === 1 ? '1 day to go' : d + ' days to go'; }
+  else if (now <= end) el.textContent = 'We’re in Prague!';
+  else el.textContent = 'Merry memories';
+})();
+
+// Checklist remembers ticks on this device
+document.querySelectorAll('#todo input').forEach((cb, i) => {
+  try { cb.checked = localStorage.getItem('prague-todo-' + i) === '1'; } catch (e) {}
+  cb.addEventListener('change', () => { try { localStorage.setItem('prague-todo-' + i, cb.checked ? '1' : '0'); } catch (e) {} });
+});
+
+// Gentle snowfall
+(function(){
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let w, h, flakes;
+  const size = () => { w = c.width = c.offsetWidth * devicePixelRatio; h = c.height = c.offsetHeight * devicePixelRatio;
+    flakes = Array.from({length: Math.round(w / 14)}, () => ({x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 2 + .8) * devicePixelRatio, s: Math.random() * .6 + .3, d: Math.random() * 6.28})); };
+  size(); addEventListener('resize', size);
+  (function tick(){
+    x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) { f.y += f.s * devicePixelRatio; f.d += .01; f.x += Math.sin(f.d) * .4;
+      if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.28); x.fill(); }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
