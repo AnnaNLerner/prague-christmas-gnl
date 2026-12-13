@@ -201,7 +201,7 @@ const days = [
     {t:'15:00', n:'Na Příkopě shopping street', a:'Na Příkopě, Praha 1'},
     {t:'16:30', n:'Wenceslas Square Christmas market', note:'Lights on, mulled cider and trdelník', a:'Václavské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
     {t:'18:30', n:'Rest at the hotel'},
-    {t:'20:30', n:'Dinner at Gambero Rosso', star:1, tag:'Booked', a:'GamberoRosso, Jakubská 744/4, Praha 1', w:'https://www.opentable.com/r/gamberorosso-prague-2'},
+    {t:'20:30', n:'Dinner at Gambero Rosso', star:1, tag:'Booked', conf:'153740', party:'Table for 4', phone:'+420 224 829 091', a:'GamberoRosso, Jakubská 744/4, Praha 1', w:'https://www.opentable.com/r/gamberorosso-prague-2'},
   ]},
   {id:'d24', dow:'Thu', d:'24', title:'Christmas Eve', sub:'Morning shopping, the ballet, and a festive dinner', stops:[
     {t:'08:00', n:'Early breakfast'},
@@ -282,6 +282,7 @@ document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.fil
     <div class="when">${day.dow} ${day.d} Dec · ${s.t}</div>
     <h3>${esc(s.n)}</h3>
     ${s.a ? `<p class="note" style="margin:0;color:var(--muted);font-size:14px">${esc(s.a)}</p>` : `<p class="note" style="margin:0;color:var(--muted);font-size:14px">Pier: see your booking</p>`}
+    ${s.conf ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b> · Confirmation # <b>${esc(s.conf)}</b><br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a></p>` : ''}
     <div class="btns">
       ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
       ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Booking page</a>` : ''}
