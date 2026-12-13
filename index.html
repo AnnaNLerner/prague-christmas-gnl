@@ -230,7 +230,7 @@ const days = [
     {t:'14:00', n:'Petřín Lookout Tower', note:'Open 10:00–19:00', a:'Petřínská rozhledna, Praha 1'},
     {t:'16:00', n:'Kampa Island & Malá Strana walk', a:'Kampa, Praha 1'},
     {t:'17:30', n:'Rest & pack'},
-    {t:'19:00', n:'Dinner at Sova', star:1, tag:'Booked', conf:'6330', party:'Table for 4', phone:'+420 728 134 380', img:'images/sova.webp', a:'SOVA restaurant, Veleslavínova 10, Praha 1', w:'https://www.opentable.com/r/sova-2-vinohrady'},
+    {t:'19:00', n:'Dinner at Sova', star:1, tag:'Booked', conf:'6330', party:'Table for 4', phone:'+420 728 134 380', img:'images/sova.webp', a:'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia', w:'https://www.opentable.com/r/sova-2-vinohrady'},
     {t:'21:00', n:'Last walk & treats in Old Town', a:'Staroměstské náměstí, Praha 1'},
   ]},
   {id:'d27', dow:'Sun', d:'27', title:'Home', sub:'An easy morning and the flight back', stops:[
@@ -317,7 +317,7 @@ document.querySelectorAll('#resGrid input').forEach(inp => {
     'Lanová dráha Újezd, Praha 1':[50.0818,14.4033],
     'Petřínská rozhledna, Praha 1':[50.08352,14.39509],
     'Kampa, Praha 1':[50.08388,14.40766],
-    'SOVA restaurant, Veleslavínova 10, Praha 1':[50.08778,14.41638]
+    'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia':[50.08778,14.41638]
   };
   const map = L.map('placesMap', {scrollWheelZoom:false}).setView([50.0875,14.42], 14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
