@@ -78,6 +78,12 @@
   .todo label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
   .todo input{margin-top:4px;accent-color:var(--green)}
   .todo input:checked + span{text-decoration:line-through;color:var(--muted)}
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .res .when{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:600}
+  .res h3{font-family:Fraunces,Georgia,serif;margin:2px 0 4px;font-size:20px}
+  .res label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:10px}
+  .res input{width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:var(--paper)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 48px}
   @media (max-width:560px){
     .stop{grid-template-columns:1fr;gap:2px}
@@ -117,11 +123,19 @@
 
 <nav class="days" aria-label="Days">
   <div class="wrap">
-    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#packing">Packing</a><a href="#tips">Tips</a>
+    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#reservations">Reservations</a><a href="#packing">Packing</a><a href="#tips">Tips</a>
   </div>
 </nav>
 
 <main class="wrap" id="days"></main>
+
+<div class="wrap">
+  <section id="reservations" style="padding:36px 0 8px;scroll-margin-top:64px">
+    <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Restaurant reservations</h2>
+    <p style="margin:0 0 16px;color:var(--muted)">Your booked dinners in one place. Add confirmation numbers and notes from your booking emails; they are saved on this device.</p>
+    <div class="res-grid" id="resGrid"></div>
+  </section>
+</div>
 
 <div class="wrap">
   <div class="tips" id="tips">
@@ -252,6 +266,24 @@ document.getElementById('days').innerHTML = days.map(day => `
       </div></li>`).join('')}
     </ol>
   </section>`).join('');
+
+// Restaurant reservations, built from the booked dinners above
+document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.filter(s => s.tag && /dinner/i.test(s.n)).map(s => ({day, s}))).map(({day, s}, i) => `
+  <div class="res">
+    <div class="when">${day.dow} ${day.d} Dec · ${s.t}</div>
+    <h3>${esc(s.n)}</h3>
+    ${s.a ? `<p class="note" style="margin:0;color:var(--muted);font-size:14px">${esc(s.a)}</p>` : `<p class="note" style="margin:0;color:var(--muted);font-size:14px">Pier: see your booking</p>`}
+    <div class="btns">
+      ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
+      ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Booking page</a>` : ''}
+    </div>
+    <label>Confirmation number<input data-k="res-${i}-conf" placeholder="Add from your booking email"></label>
+    <label>Party size, table &amp; notes<input data-k="res-${i}-note" placeholder="e.g. table for 2, window seat"></label>
+  </div>`).join('');
+document.querySelectorAll('#resGrid input').forEach(inp => {
+  try { inp.value = localStorage.getItem('prague-' + inp.dataset.k) || ''; } catch (e) {}
+  inp.addEventListener('input', () => { try { localStorage.setItem('prague-' + inp.dataset.k, inp.value); } catch (e) {} });
+});
 
 // Tap anywhere on a place card to open it in Google Maps
 document.querySelectorAll('.stop.link').forEach(card => card.addEventListener('click', e => {
