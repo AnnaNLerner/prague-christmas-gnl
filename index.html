@@ -282,7 +282,7 @@ document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.fil
     <div class="when">${day.dow} ${day.d} Dec · ${s.t}</div>
     <h3>${esc(s.n)}</h3>
     ${s.a ? `<p class="note" style="margin:0;color:var(--muted);font-size:14px">${esc(s.a)}</p>` : `<p class="note" style="margin:0;color:var(--muted);font-size:14px">Pier: see your booking</p>`}
-    ${s.conf ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b> · Ref # <b>${esc(s.conf)}</b><br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a></p>` : ''}
+    ${s.conf ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b> · Ref # <b>${esc(s.conf)}</b>${s.phone ? `<br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a>` : ''}</p>` : ''}
     <div class="btns">
       ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
       ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Booking page</a>` : ''}
