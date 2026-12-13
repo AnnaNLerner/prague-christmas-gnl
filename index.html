@@ -139,8 +139,8 @@
     <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Green pin = hotel. Letná rink and the funicular pin are approximate. Map © OpenStreetMap contributors.</p>
   </section>
   <section id="reservations" style="padding:36px 0 8px;scroll-margin-top:64px">
-    <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Restaurant reservations</h2>
-    <p style="margin:0 0 16px;color:var(--muted)">Your booked dinners in one place. Add confirmation numbers and notes from your booking emails; they are saved on this device.</p>
+    <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Reservations &amp; tickets</h2>
+    <p style="margin:0 0 16px;color:var(--muted)">Your booked dinners and tickets in one place. Add confirmation numbers and notes from your booking emails; they are saved on this device.</p>
     <div class="res-grid" id="resGrid"></div>
   </section>
 </div>
@@ -208,7 +208,7 @@ const days = [
     {t:'09:00', n:'Shopping at Palladium & Na Příkopě', note:'Big shops close at 12:00 sharp', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
     {t:'12:00', n:'Drop the bags at the hotel'},
     {t:'12:15', n:'Lunch at the Old Town Square market', note:'Stalls are fully open until 14:00', a:'Staroměstské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
-    {t:'14:00', n:'The Nutcracker', star:1, tag:'Booked', note:'Ballet, ends around 15:45', a:'Divadlo Broadway, Na Příkopě 988/31, Praha 1'},
+    {t:'14:00', n:'The Nutcracker', star:1, tag:'Booked', conf:'GYGN6BR6RNB7', party:'Row 8, seats 3–6 · Parter, VIP', phone:'+420 224 224 706', img:'images/nutcracker.webp', note:'Ballet, ends around 15:45', a:'Divadlo Broadway, Na Příkopě 988/31, Praha 1'},
     {t:'15:45', n:'Stroll through Old Town', note:'About 15 minutes on foot'},
     {t:'17:00', n:'Christmas Eve dinner at Oliva Nera', star:1, tag:'Booked', a:'Oliva Nera, Betlémské náměstí 10, Praha 1'},
     {t:'19:15', n:'Back to the hotel to warm up'},
@@ -277,19 +277,20 @@ document.getElementById('days').innerHTML = days.map(day => `
   </section>`).join('');
 
 // Restaurant reservations, built from the booked dinners above
-document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.filter(s => s.tag && /dinner/i.test(s.n)).map(s => ({day, s}))).map(({day, s}, i) => `
+document.getElementById('resGrid').innerHTML = days.flatMap(day => day.stops.filter(s => s.tag && (s.conf || /dinner/i.test(s.n))).map(s => ({day, s}))).map(({day, s}) => { const k = day.id + '-' + s.t.replace(':',''); return `
   <div class="res">
     <div class="when">${day.dow} ${day.d} Dec · ${s.t}</div>
     <h3>${esc(s.n)}</h3>
     ${s.a ? `<p class="note" style="margin:0;color:var(--muted);font-size:14px">${esc(s.a)}</p>` : `<p class="note" style="margin:0;color:var(--muted);font-size:14px">Pier: see your booking</p>`}
-    ${s.conf ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b> · Confirmation # <b>${esc(s.conf)}</b><br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a></p>` : ''}
+    ${s.conf ? `<p style="margin:8px 0 0;font-size:14px"><b>${esc(s.party)}</b> · Ref # <b>${esc(s.conf)}</b><br><a href="tel:${s.phone.replace(/\s/g,'')}">${esc(s.phone)}</a></p>` : ''}
     <div class="btns">
       ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
       ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Booking page</a>` : ''}
     </div>
-    <label>Confirmation number<input data-k="res-${i}-conf" placeholder="Add from your booking email"></label>
-    <label>Party size, table &amp; notes<input data-k="res-${i}-note" placeholder="e.g. table for 2, window seat"></label>
-  </div>`).join('');
+    ${s.img ? `<a href="${s.img}" target="_blank" rel="noopener"><img src="${s.img}" alt="Booking confirmation for ${esc(s.n)}" loading="lazy" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px"></a>` : ''}
+    <label>Confirmation number<input data-k="res-${k}-conf" placeholder="Add from your booking email"></label>
+    <label>Party size, table &amp; notes<input data-k="res-${k}-note" placeholder="e.g. table for 2, window seat"></label>
+  </div>`; }).join('');
 document.querySelectorAll('#resGrid input').forEach(inp => {
   try { inp.value = localStorage.getItem('prague-' + inp.dataset.k) || ''; } catch (e) {}
   inp.addEventListener('input', () => { try { localStorage.setItem('prague-' + inp.dataset.k, inp.value); } catch (e) {} });
