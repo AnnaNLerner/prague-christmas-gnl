@@ -195,7 +195,7 @@
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const days = [
   {id:'d23', dow:'Wed', d:'23', title:'Arrival & shopping', sub:'Land, settle in, and catch the markets after dark', stops:[
-    {t:'~10:30', n:'Land in Prague', note:'Hotel shuttle or taxi, about 20 minutes', a:'Václav Havel Airport Prague'},
+    {t:'~10:30', n:'Land in Prague', photo:'images/flight.png', pw:'474px', note:'Hotel shuttle or taxi, about 20 minutes', a:'Václav Havel Airport Prague'},
     {t:'12:00', n:'Bag drop at the hotel', note:'Freshen up after the early start'},
     {t:'13:00', n:'Shopping at Palladium', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
     {t:'15:00', n:'Na Příkopě shopping street', a:'Na Příkopě, Praha 1'},
@@ -237,7 +237,7 @@ const days = [
   {id:'d27', dow:'Sun', d:'27', title:'Home', sub:'An easy morning and the flight back', stops:[
     {t:'07:30', n:'Breakfast & check-out'},
     {t:'08:45', n:'Hotel shuttle to the airport', note:'About 20 minutes'},
-    {t:'11:40', n:'Flight home', star:1, a:'Václav Havel Airport Prague'},
+    {t:'11:40', n:'Flight home', photo:'images/flight.png', pw:'474px', star:1, a:'Václav Havel Airport Prague'},
   ]},
 ];
 const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>';
@@ -267,7 +267,7 @@ document.getElementById('days').innerHTML = days.map(day => `
           <h3>${esc(s.n)}${s.tag ? `<span class="tag">${s.tag}</span>` : ''}</h3>
           ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
           ${s.a ? `<p class="note">${esc(s.a)}</p>` : ''}
-          ${s.photo ? `<img src="${s.photo}" alt="${esc(s.n)}" loading="lazy" style="width:100%;max-height:${s.contain ? 420 : 260}px;object-fit:${s.contain ? 'contain' : 'cover'};${s.contain ? 'background:#000;' : ''}border-radius:10px;margin-top:8px">${s.credit ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(s.credit)}</div>` : ''}` : ''}
+          ${s.photo ? `<img src="${s.photo}" alt="${esc(s.n)}" loading="lazy" style="width:100%;max-width:${s.pw || 'none'};max-height:${s.contain ? 420 : 260}px;object-fit:${s.contain ? 'contain' : 'cover'};${s.contain ? 'background:#000;' : ''}border-radius:10px;margin-top:8px">${s.credit ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(s.credit)}</div>` : ''}` : ''}
           ${(s.a || s.w) ? `<div class="btns">
             ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
             ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive)}">${s.drive ? CAR : WALK}${s.drive ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
