@@ -225,7 +225,7 @@ const days = [
   {id:'d26', dow:'Sat', d:'26', title:'St. Stephen’s Day', sub:'Illusions, a funicular and a lookout tower', stops:[
     {t:'08:45', n:'Breakfast'},
     {t:'09:30', n:'Astronomical Clock & Old Town Hall tower', a:'Staroměstské náměstí 1, Praha 1'},
-    {t:'11:00', n:'Museum of Fantastic Illusions', star:1, tag:'Booked', note:'Open 9:00–21:00', a:'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1', w:'https://prague.eu/en/objevujte/museum-of-fantastic-illusions-muzeum-fantastickych-iluzi'},
+    {t:'11:00', n:'Museum of Fantastic Illusions', note:'Open 9:00–21:00 · not booked yet, buy tickets online', a:'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1', w:'https://www.tiqets.com/en/museum-of-fantastic-illusions-tickets-l226194/', wl:'Buy tickets'},
     {t:'13:30', n:'Lunch, then the Petřín funicular', a:'Lanová dráha Újezd, Praha 1', w:'https://prague.eu/en/objevujte/lanova-draha-na-petrin/'},
     {t:'14:00', n:'Petřín Lookout Tower', note:'Open 10:00–19:00', a:'Petřínská rozhledna, Praha 1'},
     {t:'16:00', n:'Kampa Island & Malá Strana walk', a:'Kampa, Praha 1'},
@@ -269,7 +269,7 @@ document.getElementById('days').innerHTML = days.map(day => `
           ${(s.a || s.w) ? `<div class="btns">
             ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
             ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive)}">${s.drive ? CAR : WALK}${s.drive ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
-            ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}Website</a>` : ''}
+            ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}${s.wl || 'Website'}</a>` : ''}
           </div>` : ''}
         </div>
       </div></li>`).join('')}
