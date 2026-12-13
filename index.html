@@ -6,6 +6,7 @@
 <title>Prague at Christmas · 23–27 Dec 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
     --ink:#1d1b26; --muted:#6b6577; --paper:#fbf8f3; --card:#ffffff;
@@ -123,13 +124,20 @@
 
 <nav class="days" aria-label="Days">
   <div class="wrap">
-    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#reservations">Reservations</a><a href="#packing">Packing</a><a href="#tips">Tips</a>
+    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#map">Map</a><a href="#reservations">Reservations</a><a href="#packing">Packing</a><a href="#tips">Tips</a>
   </div>
 </nav>
 
 <main class="wrap" id="days"></main>
 
 <div class="wrap">
+  <section id="map" style="padding:36px 0 8px;scroll-margin-top:64px">
+    <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Map of all the places</h2>
+    <p style="margin:0 0 12px;color:var(--muted)">Tap a pin for the day, time and directions. Filter by day below.</p>
+    <div id="mapChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+    <div id="placesMap" style="height:440px;border-radius:16px;border:1px solid var(--line);isolation:isolate"></div>
+    <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Green pin = hotel. Letná rink and the funicular pin are approximate. Map © OpenStreetMap contributors.</p>
+  </section>
   <section id="reservations" style="padding:36px 0 8px;scroll-margin-top:64px">
     <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Restaurant reservations</h2>
     <p style="margin:0 0 16px;color:var(--muted)">Your booked dinners in one place. Add confirmation numbers and notes from your booking emails; they are saved on this device.</p>
@@ -182,6 +190,7 @@
 
 <footer>Made with love for a Christmas in Prague · Map opens Google Maps · Website opens the place’s page</footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const days = [
@@ -284,6 +293,56 @@ document.querySelectorAll('#resGrid input').forEach(inp => {
   try { inp.value = localStorage.getItem('prague-' + inp.dataset.k) || ''; } catch (e) {}
   inp.addEventListener('input', () => { try { localStorage.setItem('prague-' + inp.dataset.k, inp.value); } catch (e) {} });
 });
+
+// Map of all the places
+(function(){
+  if (!window.L) { document.getElementById('map').style.display = 'none'; return; }
+  const C = {
+    [HOTEL]:[50.09052,14.43043],
+    'Václav Havel Airport Prague':[50.1020,14.2706],
+    'Palladium, náměstí Republiky 1, Praha 1':[50.08943,14.42964],
+    'Na Příkopě, Praha 1':[50.08623,14.42677],
+    'Václavské náměstí, Praha 1':[50.08159,14.42717],
+    'GamberoRosso, Jakubská 744/4, Praha 1':[50.08809,14.42507],
+    'Staroměstské náměstí, Praha 1':[50.08745,14.42097],
+    'Divadlo Broadway, Na Příkopě 988/31, Praha 1':[50.08669,14.42701],
+    'Oliva Nera, Betlémské náměstí 10, Praha 1':[50.08396,14.41712],
+    'Kluziště Letná, Letenská pláň, Praha 7':[50.0963,14.4235],
+    'Pražský hrad, Hradčany, Praha 1':[50.09081,14.40052],
+    'Karlův most, Praha 1':[50.08700,14.40795],
+    'Staroměstské náměstí 1, Praha 1':[50.08698,14.42029],
+    'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1':[50.08126,14.42432],
+    'Lanová dráha Újezd, Praha 1':[50.0818,14.4033],
+    'Petřínská rozhledna, Praha 1':[50.08352,14.39509],
+    'Kampa, Praha 1':[50.08388,14.40766],
+    'SOVA restaurant, Veleslavínova 10, Praha 1':[50.08778,14.41638]
+  };
+  const map = L.map('placesMap', {scrollWheelZoom:false}).setView([50.0875,14.42], 14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+  const places = {};
+  days.forEach(day => day.stops.forEach(s => { if (!s.a || !C[s.a]) return;
+    (places[s.a] = places[s.a] || {a:s.a, visits:[]}).visits.push({day:day.d, dow:day.dow, t:s.t, n:s.n}); }));
+  const markers = Object.values(places).map(pl => {
+    const hotel = pl.a === HOTEL;
+    const m = L.circleMarker(C[pl.a], {radius: hotel ? 11 : 8, color:'#fff', weight:2, fillColor: hotel ? '#1f5c4a' : '#b3262e', fillOpacity:1});
+    m.bindPopup(`<b>${esc(hotel ? 'Hotel · ' + short(pl.a) : short(pl.a))}</b><br>` +
+      pl.visits.map(v => `${v.dow} ${v.d} Dec · ${v.t} · ${esc(v.n)}`).join('<br>') +
+      `<br><a target="_blank" rel="noopener" href="${mapUrl(pl.a)}">Open in Google Maps</a>`);
+    m.addTo(map); m.days = new Set(pl.visits.map(v => v.d)); m.hotel = hotel; return m;
+  });
+  const fit = list => { const pts = list.map(m => m.getLatLng()); if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.15)); };
+  const chips = document.getElementById('mapChips');
+  const mk = (label, d) => { const b = document.createElement('button'); b.textContent = label; b.type = 'button';
+    b.style.cssText = 'font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer';
+    b.onclick = () => { const vis = markers.filter(m => d === 'all' ? m.days.size > 0 : (m.days.has(d) || m.hotel));
+      markers.forEach(m => vis.includes(m) ? m.addTo(map) : m.remove());
+      chips.querySelectorAll('button').forEach(x => { x.style.background = '#fff'; x.style.color = 'inherit'; });
+      b.style.background = '#1f5c4a'; b.style.color = '#fff';
+      fit(vis.filter(m => d === 'all' || !m.hotel || vis.length === 1).concat(d === 'all' ? [] : vis.filter(m => m.hotel))); };
+    chips.appendChild(b); return b; };
+  const all = mk('All days', 'all'); days.forEach(dd => mk(dd.dow + ' ' + dd.d, dd.d));
+  all.click();
+})();
 
 // Tap anywhere on a place card to open it in Google Maps
 document.querySelectorAll('.stop.link').forEach(card => card.addEventListener('click', e => {
