@@ -111,6 +111,7 @@
     <div class="fact"><b>Fly out</b><span>Wed 23 · 07:05</span></div>
     <div class="fact"><b>Fly home</b><span>Sun 27 · 11:40</span></div>
     <div class="fact"><b>Sunset</b><span>about 16:00</span></div>
+    <a class="fact" id="hotel" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" href="https://www.google.com/maps/search/?api=1&query=Grand%20Majestic%20Hotel%20Prague%2C%20Truhl%C3%A1%C5%99sk%C3%A1%2016%2C%20110%2000%20Praha%201"><b>Hotel</b><span>Grand Majestic Hotel Prague</span><div style="font-size:13px;color:var(--muted);margin-top:2px">Truhlářská 16, 110 00 Praha 1 · tap for map</div></a>
   </div>
 </div>
 
@@ -205,8 +206,10 @@ const dirUrl = (from, to, drive) => 'https://www.google.com/maps/dir/?api=1' + (
 const short = a => a.split(',')[0];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Each place's directions start from the previous place that day (or from your current location)
+const HOTEL = 'Grand Majestic Hotel Prague, Truhlářská 16, 110 00 Praha 1';
 days.forEach(day => { let prev = null; day.stops.forEach(s => {
-  if (!s.a) { if (/hotel/i.test(s.n)) prev = null; return; }
+  if (!s.a && /hotel/i.test(s.n) && !/shuttle/i.test(s.n)) s.a = HOTEL;
+  if (!s.a) return;
   s.from = prev; if (/Airport/.test(s.a)) { s.drive = 1; s.from = null; } prev = s.a;
 }); });
 document.getElementById('days').innerHTML = days.map(day => `
