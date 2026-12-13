@@ -117,7 +117,7 @@
 
 <nav class="days" aria-label="Days">
   <div class="wrap">
-    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#tips">Tips</a>
+    <a href="#d23">Wed 23</a><a href="#d24">Thu 24 · Christmas Eve</a><a href="#d25">Fri 25</a><a href="#d26">Sat 26</a><a href="#d27">Sun 27</a><a href="#packing">Packing</a><a href="#tips">Tips</a>
   </div>
 </nav>
 
@@ -143,6 +143,24 @@
         <li><label><input type="checkbox"><span>Check the Nutcracker venue and Sova address on the bookings</span></label></li>
         <li><label><input type="checkbox"><span>Check Oliva Nera table size</span></label></li>
         <li><label><input type="checkbox"><span>Check Petřín funicular notices the day before</span></label></li>
+      </ul>
+    </div>
+    <div class="tip todo" id="packing">
+      <h3>Packing list</h3>
+      <p style="margin:0 0 8px;font-size:14px;color:var(--muted)">December in Prague is around 0°C, so think layers.</p>
+      <ul id="pack">
+        <li><label><input type="checkbox"><span>Passports, boarding passes, travel insurance</span></label></li>
+        <li><label><input type="checkbox"><span>Booking confirmations: hotel, ballet, dinners, boat cruise, museum</span></label></li>
+        <li><label><input type="checkbox"><span>Some Czech koruna and a card with no foreign fees</span></label></li>
+        <li><label><input type="checkbox"><span>Warm coat, hat, scarf and gloves</span></label></li>
+        <li><label><input type="checkbox"><span>Thermal base layers and warm socks (extra pair for skating)</span></label></li>
+        <li><label><input type="checkbox"><span>Waterproof boots with good grip for icy cobblestones</span></label></li>
+        <li><label><input type="checkbox"><span>A festive outfit for the Nutcracker and Christmas Eve dinner</span></label></li>
+        <li><label><input type="checkbox"><span>Comfortable shoes for the evening dinners</span></label></li>
+        <li><label><input type="checkbox"><span>Phone charger, power bank and an EU plug adapter (type C/E, 230V)</span></label></li>
+        <li><label><input type="checkbox"><span>Offline maps and eSIM or roaming sorted</span></label></li>
+        <li><label><input type="checkbox"><span>Small daypack, reusable water bottle, tissues and lip balm</span></label></li>
+        <li><label><input type="checkbox"><span>Medications and a few blister plasters</span></label></li>
       </ul>
     </div>
   </div>
@@ -254,6 +272,12 @@ document.querySelectorAll('.stop.link').forEach(card => card.addEventListener('c
 document.querySelectorAll('#todo input').forEach((cb, i) => {
   try { cb.checked = localStorage.getItem('prague-todo-' + i) === '1'; } catch (e) {}
   cb.addEventListener('change', () => { try { localStorage.setItem('prague-todo-' + i, cb.checked ? '1' : '0'); } catch (e) {} });
+});
+
+// Packing list remembers ticks on this device
+document.querySelectorAll('#pack input').forEach((cb, i) => {
+  try { cb.checked = localStorage.getItem('prague-pack-' + i) === '1'; } catch (e) {}
+  cb.addEventListener('change', () => { try { localStorage.setItem('prague-pack-' + i, cb.checked ? '1' : '0'); } catch (e) {} });
 });
 
 // Gentle snowfall
