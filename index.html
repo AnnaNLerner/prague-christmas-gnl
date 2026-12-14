@@ -197,15 +197,14 @@ const days = [
   {id:'d23', dow:'Wed', d:'23', title:'Arrival & shopping', sub:'Land, drop the bags, and shop all day until dinner', stops:[
     {t:'~10:30', n:'Land in Prague', photo:'images/flight.png', pw:'474px', note:'Hotel shuttle or taxi, about 20 minutes', a:'Václav Havel Airport Prague'},
     {t:'12:00', n:'Bag drop at the hotel', photo:'images/hotel.jpg', credit:'Photo: JiriMatejicek, CC BY-SA 3.0, via Wikimedia Commons', note:'Freshen up after the early start, then out for a full day of shopping'},
-    {t:'13:00', n:'Shopping at Palladium', photo:'images/palladium.jpg', credit:'Photo: Marketing Palladium, CC BY-SA 4.0, via Wikimedia Commons', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
-    {t:'15:00', n:'Na Příkopě shopping street', photo:'images/na-prikope.jpg', credit:'Photo: Mx. Granger, CC0, via Wikimedia Commons', a:'Na Příkopě, Praha 1'},
-    {t:'16:30', n:'Wenceslas Square Christmas market', photo:'images/wenceslas-square.jpg', credit:'Photo: Anaj7, CC BY-SA 4.0, via Wikimedia Commons', note:'Lights on, mulled cider and trdelník', a:'Václavské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
-    {t:'18:30', n:'More shopping & market browsing', note:'Keep going until it is time to walk to dinner'},
+    {t:'13:00', n:'Shopping at Westfield Chodov', alt:1, transit:1, note:'Metro line C to Chodov station, about 25 minutes from the centre · plan to shop until about 17:00 · check holiday hours', a:'Westfield Chodov, Roztylská 19, Praha 11'},
+    {t:'17:30', n:'Wenceslas Square Christmas market', photo:'images/wenceslas-square.jpg', credit:'Photo: Anaj7, CC BY-SA 4.0, via Wikimedia Commons', note:'Lights on, mulled cider and trdelník', a:'Václavské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
+    {t:'19:00', n:'More shopping & market browsing', note:'Keep going until it is time to walk to dinner'},
     {t:'20:30', n:'Dinner at Gambero Rosso', photo:'images/jakubska.jpg', credit:'Jakubská street (this is no. 12, a few doors from Gambero Rosso at no. 4). Photo: Palickap, CC BY-SA 4.0, via Wikimedia Commons', star:1, tag:'Booked', conf:'153740', party:'Table for 4', phone:'+420 224 829 091', img:'images/gambero-rosso.webp', a:'GamberoRosso, Jakubská 744/4, Praha 1', w:'https://www.opentable.com/r/gamberorosso-prague-2'},
   ]},
   {id:'d24', dow:'Thu', d:'24', title:'Christmas Eve', sub:'Morning shopping, the ballet, and a festive dinner', stops:[
     {t:'08:00', n:'Early breakfast'},
-    {t:'09:00', n:'Shopping at Palladium & Na Příkopě', note:'Big shops close at 12:00 sharp', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
+    {t:'09:00', n:'Shopping at Palladium until 12:00', photo:'images/palladium.jpg', credit:'Photo: Marketing Palladium, CC BY-SA 4.0, via Wikimedia Commons', note:'Big shops close at 12:00 sharp · check Palladium hours for Christmas Eve', a:'Palladium, náměstí Republiky 1, Praha 1', w:'https://www.palladiumpraha.cz/en/'},
     {t:'12:00', n:'Drop the bags at the hotel'},
     {t:'12:15', n:'Christmas market at Old Town Square', star:1, photo:'images/old-town-square.jpg', credit:'Photo: Lgerzsenyi, public domain, via Wikimedia Commons', note:'Lunch among the stalls, mulled wine and trdelník · stalls are fully open until 14:00 on Christmas Eve', a:'Staroměstské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
     {t:'14:00', n:'The Nutcracker', photo:'images/divadlo-broadway.jpg', credit:'Divadlo Broadway entrance, Na Příkopě 31. Photo: ŠJů, CC BY-SA 3.0, via Wikimedia Commons', star:1, tag:'Booked', conf:'GYGN6BR6RNB7', party:'Row 8, seats 3–6 · Parter, VIP', phone:'+420 224 224 706', img:'images/nutcracker.webp', note:'Ballet, ends around 15:45', a:'Divadlo Broadway, Na Příkopě 988/31, Praha 1'},
@@ -244,7 +243,8 @@ const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const mapUrl = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
 const WALK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v4M8 12l2-4 4 1 2 4 3 1M10 8l-2 5"/></svg>';
 const CAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16h14v-4l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/></svg>';
-const dirUrl = (from, to, drive) => 'https://www.google.com/maps/dir/?api=1' + (from ? '&origin=' + encodeURIComponent(from) : '') + '&destination=' + encodeURIComponent(to) + '&travelmode=' + (drive ? 'driving' : 'walking');
+const TRAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/></svg>';
+const dirUrl = (from, to, mode) => 'https://www.google.com/maps/dir/?api=1' + (from ? '&origin=' + encodeURIComponent(from) : '') + '&destination=' + encodeURIComponent(to) + '&travelmode=' + (mode || 'walking');
 const short = a => a.split(',')[0];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Each place's directions start from the previous place that day (or from your current location)
@@ -270,7 +270,7 @@ document.getElementById('days').innerHTML = days.map(day => `
           ${s.photo ? `<img src="${s.photo}" alt="${esc(s.n)}" loading="lazy" style="width:100%;max-width:${s.pw || 'none'};max-height:${s.contain ? 420 : 260}px;object-fit:${s.contain ? 'contain' : 'cover'};${s.contain ? 'background:#000;' : ''}border-radius:10px;margin-top:8px">${s.credit ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(s.credit)}</div>` : ''}` : ''}
           ${(s.a || s.w) ? `<div class="btns">
             ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
-            ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive)}">${s.drive ? CAR : WALK}${s.drive ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
+            ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive ? 'driving' : s.transit ? 'transit' : 'walking')}">${s.drive ? CAR : s.transit ? TRAM : WALK}${s.drive || s.transit ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
             ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}${s.wl || 'Website'}</a>` : ''}
           </div>` : ''}
         </div>
@@ -307,6 +307,7 @@ document.querySelectorAll('#resGrid input').forEach(inp => {
     'Palladium, náměstí Republiky 1, Praha 1':[50.08943,14.42964],
     'Na Příkopě, Praha 1':[50.08623,14.42677],
     'Václavské náměstí, Praha 1':[50.08159,14.42717],
+    'Westfield Chodov, Roztylská 19, Praha 11':[50.03116,14.48976],
     'Výtopna, Václavské náměstí 56, Praha 1':[50.0833,14.4268],
     'GamberoRosso, Jakubská 744/4, Praha 1':[50.08809,14.42507],
     'Staroměstské náměstí, Praha 1':[50.08745,14.42097],
