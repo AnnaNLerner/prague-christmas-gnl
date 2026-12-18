@@ -195,10 +195,10 @@
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const days = [
   {id:'d23', dow:'Wed', d:'23', title:'Arrival & shopping', sub:'Land, drop the bags, and shop all day until dinner', stops:[
-    {t:'~10:30', n:'Land in Prague', photo:'images/flight.png', pw:'474px', note:'Hotel shuttle or taxi, about 20 minutes', a:'Václav Havel Airport Prague'},
-    {t:'12:00', n:'Bag drop at the hotel', photo:'images/hotel.jpg', credit:'Photo: JiriMatejicek, CC BY-SA 3.0, via Wikimedia Commons', note:'Freshen up after the early start, then out for a full day of shopping'},
-    {t:'13:00', n:'Shopping at Westfield Chodov', alt:1, transit:1, note:'Metro line C to Chodov station, about 25 minutes from the centre · plan to shop until about 17:00 · check holiday hours', a:'Westfield Chodov, Roztylská 19, Praha 11'},
-    {t:'17:30', n:'Wenceslas Square Christmas market', photo:'images/wenceslas-square.jpg', credit:'Photo: Anaj7, CC BY-SA 4.0, via Wikimedia Commons', note:'Lights on, mulled cider and trdelník', a:'Václavské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
+    {t:'~10:30', n:'Land in Prague', tmin:20, photo:'images/flight.png', pw:'474px', note:'Hotel shuttle or taxi, about 20 minutes', a:'Václav Havel Airport Prague'},
+    {t:'12:00', n:'Bag drop at the hotel', drive:1, tmin:25, photo:'images/hotel.jpg', credit:'Photo: JiriMatejicek, CC BY-SA 3.0, via Wikimedia Commons', note:'Freshen up after the early start, then out for a full day of shopping'},
+    {t:'13:00', n:'Shopping at Westfield Chodov', transit:1, tmin:35, note:'Metro line C to Chodov station, about 35 minutes from the hotel · plan to shop until about 17:00 · check holiday hours', a:'Westfield Chodov, Roztylská 19, Praha 11'},
+    {t:'17:30', n:'Wenceslas Square Christmas market', transit:1, tmin:20, photo:'images/wenceslas-square.jpg', credit:'Photo: Anaj7, CC BY-SA 4.0, via Wikimedia Commons', note:'Lights on, mulled cider and trdelník', a:'Václavské náměstí, Praha 1', w:'https://www.prague.eu/en/whats-on/christmas-markets'},
     {t:'19:00', n:'More shopping & market browsing', note:'Keep going until it is time to walk to dinner'},
     {t:'20:30', n:'Dinner at Gambero Rosso', photo:'images/jakubska.jpg', credit:'Jakubská street (this is no. 12, a few doors from Gambero Rosso at no. 4). Photo: Palickap, CC BY-SA 4.0, via Wikimedia Commons', star:1, tag:'Booked', conf:'153740', party:'Table for 4', phone:'+420 224 829 091', img:'images/gambero-rosso.webp', a:'GamberoRosso, Jakubská 744/4, Praha 1', w:'https://www.opentable.com/r/gamberorosso-prague-2'},
   ]},
@@ -228,7 +228,7 @@ const days = [
     {t:'13:30', n:'Lunch, then the Petřín funicular', note:'Check hours: the funicular can pause for maintenance or ice, so check the notices the day before', photo:'images/funicular.jpg', credit:'Photo: Mattsjc, CC BY-SA 4.0, via Wikimedia Commons', a:'Lanová dráha Újezd, Praha 1', w:'https://prague.eu/en/objevujte/lanova-draha-na-petrin/'},
     {t:'14:00', n:'Petřín Lookout Tower', photo:'images/petrin-tower.jpg', credit:'Photo: Suisant7, CC BY-SA 4.0, via Wikimedia Commons', note:'Open 10:00–19:00 · Check hours: holiday times can differ on 26 Dec, and the tower can close in strong wind or ice', a:'Petřínská rozhledna, Praha 1'},
     {t:'16:00', n:'Kampa Island & Malá Strana walk', photo:'images/kampa.jpg', credit:'Photo: Karelj, public domain, via Wikimedia Commons', a:'Kampa, Praha 1'},
-    {t:'17:30', n:'Rest & pack'},
+    {t:'17:30', n:'Rest & pack at the hotel'},
     {t:'18:15', n:'Alternative dinner: Výtopna', tag:'Alternative', alt:1, res:1, note:'Backup to Sova · the restaurant with the model trains · open 11:00–24:00', a:'Výtopna, Václavské náměstí 56, Praha 1', w:'https://www.vytopna.cz/en/branch/prague-wenceslas-square', wl:'Website', party:'Table for 4 · 1h 30m', phone:'+420 775 444 554', img:'images/vytopna.webp'},
     {t:'19:00', n:'Dinner at Sova', photo:'images/sova-street.jpg', credit:'The building at Veleslavínova 10, on the corner with Valentinská. Photo: ŠJů, CC BY-SA 3.0, via Wikimedia Commons', star:1, tag:'Booked', conf:'6330', party:'Table for 4', phone:'+420 728 134 380', img:'images/sova.webp', a:'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia', w:'https://www.opentable.com/r/sova-2-vinohrady'},
     {t:'21:00', n:'Last walk & treats in Old Town', a:'Staroměstské náměstí, Praha 1'},
@@ -236,7 +236,7 @@ const days = [
   {id:'d27', dow:'Sun', d:'27', title:'Home', sub:'An easy morning and the flight back', stops:[
     {t:'07:30', n:'Breakfast & check-out'},
     {t:'08:45', n:'Hotel shuttle to the airport', note:'About 20 minutes'},
-    {t:'11:40', n:'Flight home', photo:'images/flight.png', pw:'474px', star:1, a:'Václav Havel Airport Prague'},
+    {t:'11:40', n:'Flight home', tmin:20, photo:'images/flight.png', pw:'474px', star:1, a:'Václav Havel Airport Prague'},
   ]},
 ];
 const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>';
@@ -249,10 +249,36 @@ const short = a => a.split(',')[0];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Each place's directions start from the previous place that day (or from your current location)
 const HOTEL = 'Grand Majestic Hotel Prague, Truhlářská 16, 110 00 Praha 1';
+const COORDS = {
+  [HOTEL]:[50.09052,14.43043],
+  'Václav Havel Airport Prague':[50.1020,14.2706],
+  'Palladium, náměstí Republiky 1, Praha 1':[50.08943,14.42964],
+  'Na Příkopě, Praha 1':[50.08623,14.42677],
+  'Václavské náměstí, Praha 1':[50.08159,14.42717],
+  'Westfield Chodov, Roztylská 19, Praha 11':[50.03116,14.48976],
+  'Výtopna, Václavské náměstí 56, Praha 1':[50.0833,14.4268],
+  'GamberoRosso, Jakubská 744/4, Praha 1':[50.08809,14.42507],
+  'Staroměstské náměstí, Praha 1':[50.08745,14.42097],
+  'Divadlo Broadway, Na Příkopě 988/31, Praha 1':[50.08669,14.42701],
+  'Oliva Nera, Betlémské náměstí 10, Praha 1':[50.08396,14.41712],
+  'Kluziště Letná, Letenská pláň, Praha 7':[50.0963,14.4235],
+  'Pražský hrad, Hradčany, Praha 1':[50.09081,14.40052],
+  'Karlův most, Praha 1':[50.08700,14.40795],
+  'Staroměstské náměstí 1, Praha 1':[50.08698,14.42029],
+  'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1':[50.08126,14.42432],
+  'Lanová dráha Újezd, Praha 1':[50.0818,14.4033],
+  'Petřínská rozhledna, Praha 1':[50.08352,14.39509],
+  'Kampa, Praha 1':[50.08388,14.40766],
+  'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia':[50.08778,14.41638]
+};
+const walkMins = (a, b) => { const R = 6371000, r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLon = r(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLon / 2) ** 2;
+  return Math.max(1, Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.3 / 75)); };
 days.forEach(day => { let prev = null; day.stops.forEach(s => {
   if (!s.a && /hotel/i.test(s.n) && !/shuttle/i.test(s.n)) s.a = HOTEL;
   if (!s.a) return;
-  s.from = prev; if (/Airport/.test(s.a)) { s.drive = 1; s.from = null; } if (!s.alt) prev = s.a;
+  s.from = prev; if (/Airport/.test(s.a)) { s.drive = 1; s.from = null; } if (s.tmin) s.mins = s.tmin; else if (s.from && !s.drive && !s.transit && COORDS[s.from] && COORDS[s.a]) s.mins = walkMins(COORDS[s.from], COORDS[s.a]);
+  if (!s.alt) prev = s.a;
 }); });
 document.getElementById('days').innerHTML = days.map(day => `
   <section class="day" id="${day.id}">
@@ -270,7 +296,7 @@ document.getElementById('days').innerHTML = days.map(day => `
           ${s.photo ? `<img src="${s.photo}" alt="${esc(s.n)}" loading="lazy" style="width:100%;max-width:${s.pw || 'none'};max-height:${s.contain ? 420 : 260}px;object-fit:${s.contain ? 'contain' : 'cover'};${s.contain ? 'background:#000;' : ''}border-radius:10px;margin-top:8px">${s.credit ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(s.credit)}</div>` : ''}` : ''}
           ${(s.a || s.w) ? `<div class="btns">
             ${s.a ? `<a class="btn map" target="_blank" rel="noopener" href="${mapUrl(s.a)}">${PIN}Map</a>` : ''}
-            ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive ? 'driving' : s.transit ? 'transit' : 'walking')}">${s.drive ? CAR : s.transit ? TRAM : WALK}${s.drive || s.transit ? 'Directions' : 'Walk here'}${s.from ? `<small>from ${esc(short(s.from))}</small>` : ''}</a>` : ''}
+            ${s.a ? `<a class="btn walk" target="_blank" rel="noopener" href="${dirUrl(s.from, s.a, s.drive ? 'driving' : s.transit ? 'transit' : 'walking')}">${s.drive ? CAR : s.transit ? TRAM : WALK}${s.drive || s.transit ? 'Directions' : 'Walk here'}${(s.from || s.mins) ? `<small>${s.from ? 'from ' + esc(short(s.from)) : ''}${s.from && s.mins ? ' · ' : ''}${s.mins ? '~' + s.mins + ' min' : ''}</small>` : ''}</a>` : ''}
             ${s.w ? `<a class="btn web" target="_blank" rel="noopener" href="${s.w}">${GLOBE}${s.wl || 'Website'}</a>` : ''}
           </div>` : ''}
         </div>
@@ -301,28 +327,7 @@ document.querySelectorAll('#resGrid input').forEach(inp => {
 // Map of all the places
 (function(){
   if (!window.L) { document.getElementById('map').style.display = 'none'; return; }
-  const C = {
-    [HOTEL]:[50.09052,14.43043],
-    'Václav Havel Airport Prague':[50.1020,14.2706],
-    'Palladium, náměstí Republiky 1, Praha 1':[50.08943,14.42964],
-    'Na Příkopě, Praha 1':[50.08623,14.42677],
-    'Václavské náměstí, Praha 1':[50.08159,14.42717],
-    'Westfield Chodov, Roztylská 19, Praha 11':[50.03116,14.48976],
-    'Výtopna, Václavské náměstí 56, Praha 1':[50.0833,14.4268],
-    'GamberoRosso, Jakubská 744/4, Praha 1':[50.08809,14.42507],
-    'Staroměstské náměstí, Praha 1':[50.08745,14.42097],
-    'Divadlo Broadway, Na Příkopě 988/31, Praha 1':[50.08669,14.42701],
-    'Oliva Nera, Betlémské náměstí 10, Praha 1':[50.08396,14.41712],
-    'Kluziště Letná, Letenská pláň, Praha 7':[50.0963,14.4235],
-    'Pražský hrad, Hradčany, Praha 1':[50.09081,14.40052],
-    'Karlův most, Praha 1':[50.08700,14.40795],
-    'Staroměstské náměstí 1, Praha 1':[50.08698,14.42029],
-    'Muzeum fantastických iluzí, Vodičkova 710/31, Praha 1':[50.08126,14.42432],
-    'Lanová dráha Újezd, Praha 1':[50.0818,14.4033],
-    'Petřínská rozhledna, Praha 1':[50.08352,14.39509],
-    'Kampa, Praha 1':[50.08388,14.40766],
-    'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia':[50.08778,14.41638]
-  };
+  const C = COORDS;
   const map = L.map('placesMap', {scrollWheelZoom:false}).setView([50.0875,14.42], 14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
   const places = {};
