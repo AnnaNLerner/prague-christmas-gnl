@@ -136,7 +136,7 @@
     <p style="margin:0 0 12px;color:var(--muted)">Tap a pin for the day, time and directions. Filter by day below.</p>
     <div id="mapChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
     <div id="placesMap" style="height:440px;border-radius:16px;border:1px solid var(--line);isolation:isolate"></div>
-    <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Green pin = hotel. Letná rink, the funicular and Výtopna pins are approximate. Map © OpenStreetMap contributors.</p>
+    <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Green pin = hotel. Letná rink, the funicular, Výtopna and boat pier pins are approximate. Map © OpenStreetMap contributors.</p>
   </section>
   <section id="reservations" style="padding:36px 0 8px;scroll-margin-top:64px">
     <h2 style="font-family:Fraunces,Georgia,serif;font-size:30px;margin:0 0 4px">Reservations &amp; tickets</h2>
@@ -161,7 +161,7 @@
       <ul id="todo">
         <li><label><input type="checkbox"><span>Book the airport shuttle (23 Dec arrival, 27 Dec 08:45)</span></label></li>
         <li><label><input type="checkbox"><span>Ask the hotel for early bag drop on 23 Dec</span></label></li>
-        <li><label><input type="checkbox"><span>Confirm the boat dinner pier and time</span></label></li>
+        <li><label><input type="checkbox"><span>Confirm the boat dinner pier (Prague Boats says pier 3B, some listings say 3A) and time</span></label></li>
         <li><label><input type="checkbox"><span>Check the Nutcracker venue and Sova address on the bookings</span></label></li>
         <li><label><input type="checkbox"><span>Check Oliva Nera table size</span></label></li>
         <li><label><input type="checkbox"><span>Check Petřín funicular notices the day before</span></label></li>
@@ -219,7 +219,7 @@ const days = [
     {t:'13:00', n:'Lunch, then Prague Castle grounds', photo:'images/prague-castle.jpg', credit:'Photo: Karelj, public domain, via Wikimedia Commons', note:'Courtyards and the Christmas tree · Check hours: interior sights often close or shorten on 24–26 Dec, so confirm on hrad.cz before going', a:'Pražský hrad, Hradčany, Praha 1', w:'https://www.hrad.cz/en'},
     {t:'15:30', n:'Charles Bridge at dusk', photo:'images/charles-bridge.jpg', credit:'Photo: Nan Palmero, CC BY 2.0, via Wikimedia Commons', a:'Karlův most, Praha 1'},
     {t:'17:00', n:'Rest at the hotel'},
-    {t:'19:00', n:'Boat dinner cruise', photo:'images/boat-cruise.webp', contain:1, credit:'Your booking confirmation', star:1, tag:'Booked', conf:'GYGRFQA3589R', party:'4 adults · 19:00–22:00 · Prague Boats s.r.o.', phone:'', img:'images/boat-cruise.webp', note:'Arrive 20 minutes early · pier on the booking'},
+    {t:'19:00', n:'Boat dinner cruise', photo:'images/boat-cruise.webp', contain:1, credit:'Your booking confirmation', star:1, tag:'Booked', conf:'GYGRFQA3589R', party:'4 adults · 19:00–22:00 · Prague Boats s.r.o.', phone:'', img:'images/boat-cruise.webp', note:'Prague Boats, pier 3B on Dvořákovo nábřeží next to Čechův most (some listings say 3A, so confirm on your booking) · arrive 30–40 minutes early for check-in', a:'Prague Boats pier 3B, Dvořákovo nábřeží, Čechův most, Praha 1', w:'https://www.prague-boats.cz/crystal-dinner/', wl:'Cruise page'},
   ]},
   {id:'d26', dow:'Sat', d:'26', title:'St. Stephen’s Day', sub:'Illusions, a funicular and a lookout tower', stops:[
     {t:'08:45', n:'Breakfast'},
@@ -269,6 +269,7 @@ const COORDS = {
   'Lanová dráha Újezd, Praha 1':[50.0818,14.4033],
   'Petřínská rozhledna, Praha 1':[50.08352,14.39509],
   'Kampa, Praha 1':[50.08388,14.40766],
+  'Prague Boats pier 3B, Dvořákovo nábřeží, Čechův most, Praha 1':[50.0927,14.4172],
   'SOVA | Modern Czech Cuisine, Veleslavínova 10, 110 00 Josefov, Czechia':[50.08778,14.41638]
 };
 const walkMins = (a, b) => { const R = 6371000, r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLon = r(b[1] - a[1]);
